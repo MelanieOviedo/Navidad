@@ -265,6 +265,9 @@
                     <p id="carouselDescription" class="text-sm sm:text-base text-amber-100 font-medium leading-relaxed">
                         ---
                     </p>
+                    <div id="carouselLinks" class="hidden mt-3 flex flex-wrap items-center justify-center gap-2">
+                        <!-- Enlaces opcionales generados por JavaScript -->
+                    </div>
                 </div>
             </div>
 
@@ -356,16 +359,20 @@
                 avatar: "Alonso/Avatar.jpg",
                 gifts: [
                     {
-                        image: "Alonso/WhatsApp Image 2026-11-09 at 1.11.29 AM.jpeg",
-                        description: "Audífonos Gamer Razer Kraken V4 X – Pokémon Edition"
-                    },
-                    {
-                        image: "Alonso/WhatsApp Image 2026-11-09 at 1.11.42 AM.jpeg",
-                        description: "Teclado Mecánico Redragon Eisa Pro – 98 Teclas RGB – Anime"
-                    },
-                    {
                         image: "Alonso/WhatsApp Image 2026-11-09 at 1.12.08 AM.jpeg",
                         description: "Camiseta Béisbol Boca Juniors 2025 Mundial de Clubes (Talla L)"
+                    },
+                    {
+                        image: "Alonso/WhatsApp Image 2026-12-09 at 12.11.18 PM.jpeg",
+                        description: "Teclado Mecánico Redragon Fizz – 60% – Negro"
+                    },
+                    {
+                        image: "Alonso/WhatsApp Image 2026-12-09 at 12.11.18 PM (1).jpeg",
+                        description: "Audífonos Gamer Redragon NYX Pro – Wireless – Negro"
+                    },
+                    {
+                        image: "Alonso/WhatsApp Image 2026-12-09 at 12.11.18 PM (2).jpeg",
+                        description: "Perfume Náutica Voyage 200ml"
                     }
                 ]
             },
@@ -381,6 +388,26 @@
                     {
                         image: "Geraldine/WhatsApp Image 2026-11-09 at 2.21.48 PM.jpeg",
                         description: "Sandalias Botti' Talla "
+                    },
+                    {
+                        image: "Geraldine/calcetas.jpeg",
+                        description: "Calcetas blancas con detalles morados (Pack de 3 pares)"
+                    },
+                    {
+                        image: "Geraldine/gotas.jpg",
+                        description: "Elixir capilar nutritivo Fanola Wonder Nourishing (100 ml)"
+                    },
+                    {
+                        image: "Geraldine/labello.jpeg",
+                        description: "Protector labial Labello Aroma a Cereza (4.8 g)"
+                    },
+                    {
+                        image: "Geraldine/WhatsApp Image 2026-12-09 at 12.18.31 PM.jpeg",
+                        description: "Pijama de tirantes y short palo rosa con diseño floral (Talla L)"
+                    },
+                    {
+                        image: "Geraldine/WhatsApp Image 2026-12-09 at PM.jpeg",
+                        description: "Pijama rosa claro con short estampado de fresas y arándanos (Talla L)"
                     }
                 ]
             },
@@ -491,24 +518,32 @@
                         description: "Perfume Yara de Lattafa Eau de Parfum (100 ml)"
                     },
                     {
-                        image: "Melanie/WhatsApp Image 2026-11-08 at 8.14.53 PM (1).jpeg",
-                        description: "Set de delineadores en colores pastel Sweet Rainbow"
+                        image: "Melanie/Captura de pantalla 2026-12-12 202151.png",
+                        description: "Ampolla Tratamiento Tónico Anti Cadutta Tec Italy (10 ml - ₡4,300)"
                     },
                     {
-                        image: "Melanie/WhatsApp Image 2026-11-08 at 8.14.53 PM.jpeg",
-                        description: "Delineador líquido rosa a prueba de agua (Waterproof)"
+                        image: "Melanie/relicario.jpeg",
+                        description: "Relicario de margarita (1 foto) — Foto que le gustaría incluir:",
+                        links: [
+                            {
+                                label: "Ver foto para el relicario",
+                                url: "https://photos.app.goo.gl/i97wQfuKB3FMeHfz6"
+                            }
+                        ]
                     },
                     {
-                        image: "Melanie/WhatsApp Image 2026-11-08 at 8.14.54 PM (1).jpeg",
-                        description: "Dúo Ushas 2 en 1: Delineador de ojos y lápiz para cejas negro"
-                    },
-                    {
-                        image: "Melanie/WhatsApp Image 2026-11-08 at 8.14.54 PM.jpeg",
-                        description: "Delineadores con glitter / brillo (Tonos Planeado o Dorado)"
-                    },
-                    {
-                        image: "Melanie/WhatsApp Image 2026-11-08 at 8.14.55 PM.jpeg",
-                        description: "Delineador líquido Kevin & Coco"
+                        image: "Melanie/WhatsApp Image 2026-12-12 at 8.10.00 PM.jpeg",
+                        description: "Relicario de corazón dorado (2 fotos) — Fotos que le gustaría incluir:",
+                        links: [
+                            {
+                                label: "Ver foto 1",
+                                url: "https://photos.app.goo.gl/i97wQfuKB3FMeHfz6"
+                            },
+                            {
+                                label: "Ver foto 2",
+                                url: "https://photos.app.goo.gl/L1rmv7ZEadncXDGU7"
+                            }
+                        ]
                     }
                 ]
             },
@@ -900,6 +935,25 @@
             // Actualizar Descripción
             const descEl = document.getElementById('carouselDescription');
             descEl.innerText = gift.description || `Opción ${currentSlideIndex + 1}`;
+
+            // Actualizar Enlaces opcionales (ej: fotos para relicarios)
+            const linksEl = document.getElementById('carouselLinks');
+            if (gift.links && gift.links.length > 0) {
+                linksEl.innerHTML = '';
+                gift.links.forEach(link => {
+                    const a = document.createElement('a');
+                    a.href = link.url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-red-950 border border-amber-400/50 text-xs sm:text-sm font-semibold transition-all duration-200 shadow-md';
+                    a.innerHTML = `<i class="fa-solid fa-image text-xs"></i><span>${link.label}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>`;
+                    linksEl.appendChild(a);
+                });
+                linksEl.classList.remove('hidden');
+            } else {
+                linksEl.innerHTML = '';
+                linksEl.classList.add('hidden');
+            }
 
             // Actualizar Puntos (Dots)
             const dotsContainer = document.getElementById('carouselDots');
